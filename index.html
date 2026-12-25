@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鵜鶘環島</title>
+<meta name="claude:search" content="一隻卷羽鵜鶘騎自行車繞台灣 1 圈的即時 3D 動畫。你可以叫牠衝刺、用喉囊煞車、展翅飛行、接住飛魚，也可以轉動鏡頭。路線有 8 站：高美濕地、井仔腳鹽田、鵝鑾鼻、三仙台、清水斷崖、蘭陽平原、野柳、台北 101。互動網頁遊戲，畫面與聲音都由程式產生。">
+<meta name="theme-color" content="#08262c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=WDXL+Lubrifont+TC&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body class="loading">
+<div id="poster">
+<svg viewBox="0 0 640 420" role="img" aria-label="一隻鵜鶘騎著自行車">
+<g fill="none" stroke="#fff3dc" stroke-width="7"><circle cx="196" cy="306" r="82"/><circle cx="458" cy="306" r="82"/></g>
+<g stroke="#fff3dc" stroke-width="1.6" opacity=".55"><path d="M196 224v164M114 306h164M138 248l116 116M254 248L138 364M458 224v164M376 306h164M400 248l116 116M516 248L400 364"/></g>
+<g fill="none" stroke="#1b93a3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M196 306L278 206H424L322 316ZM278 206L322 316M414 178l44 128"/></g>
+<path d="M414 178l-8-22 30-6 22 12" fill="none" stroke="#d9b064" stroke-width="8" stroke-linecap="round"/>
+<path d="M300 214c4 44 44 48 22 104h34" fill="none" stroke="#a5a4a8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 176c36-70 128-94 190-62 34 18 44 50 22 74-34 36-128 44-212-12z" fill="#fbf7ee"/>
+<path d="M176 178c60-26 130-26 196-12 22 2 40-6 52-12-18 30-60 44-112 42-52-2-100-4-136-18z" fill="#e3dfd6"/>
+<path d="M340 122c34-10 44-34 30-58-14-26-4-52 24-54 26-2 40 18 32 38-8 24 10 44 0 76-8 24-40 32-62 20z" fill="#fbf7ee"/>
+<path d="M408 34c-4 40 40 66 84 50 32-12 52-26 74-42z" fill="#ff7b31"/><path d="M406 22l168 18c6 1 6 8 0 8l-166-6z" fill="#e8b45e"/><circle cx="400" cy="26" r="5" fill="#1d1a16"/>
+</svg>
+<p id="load" role="status">正在組裝自行車</p>
+</div>
+<canvas id="gl" tabindex="0" aria-label="一隻鵜鶘騎自行車繞台灣的 3D 畫面。拖曳可以轉動鏡頭。"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+<svg id="wire" aria-hidden="true"><path/><circle r="7"/><circle r="2.6"/></svg>
+<div id="ui">
+<header id="head"><h1>鵜鶘環島</h1><p>牠會飛。牠選擇騎車。</p></header>
+<div id="tools" role="toolbar" aria-label="工具">
+<button id="b-pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path class="i-a" d="M8.5 5v14M15.5 5v14"/><path class="i-b" d="M8 5l11 7-11 7z"/></svg><span>暫停</span></button>
+<button id="b-cam" aria-label="換鏡頭"><svg viewBox="0 0 24 24"><path d="M3 7.5h11v9H3zM14 11l7-4v10l-7-4z"/></svg><span>換鏡頭</span></button>
+<button id="b-tour" aria-label="圖解"><svg viewBox="0 0 24 24"><path d="M4 20L13 11M13 11h7M13 6.5h7"/><circle cx="4.5" cy="19.5" r="1.6"/></svg><span>圖解</span></button>
+<button id="b-snd" aria-label="聲音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="i-a" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="i-b" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>聲音</span></button>
+<button id="b-hide" aria-label="只看畫面"><svg viewBox="0 0 24 24"><path d="M4 9V4.500h5M20 9V4.500h-5M4 15v4.500h5M20 15v4.500h-5"/></svg><span>只看畫面</span></button>
+</div>
+<nav id="route" aria-label="環島路線">
+<svg id="map" viewBox="0 0 120 214"></svg>
+<div id="stop"><h2 id="s-name"></h2><p id="s-meta"></p><p id="s-note"></p>
+<div class="pn"><button id="b-prev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><button id="b-next" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M9.500 5l7 7-7 7"/></svg></button></div></div>
+</nav>
+<div id="bar" role="group" aria-label="把手：控制鵜鶘">
+<svg id="tube" viewBox="0 0 440 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ec"/><stop offset=".45" stop-color="#8fa3a8"/><stop offset=".6" stop-color="#5b7076"/><stop offset="1" stop-color="#d7dcdc"/></linearGradient></defs><path d="M12 74C60 66 92 36 150 33H290C348 36 380 66 428 74" stroke="#062026" stroke-width="13" opacity=".35" transform="translate(0 4)"/><path d="M12 74C60 66 92 36 150 33H290C348 36 380 66 428 74" stroke="url(#chr)" stroke-width="10"/><path d="M8 75Q34 72 62 61M432 75Q406 72 378 61" stroke="#87451d" stroke-width="16" stroke-linecap="round"/></svg>
+<button id="a-brake" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M3 7.500h18M3.500 7.500c0 7 4 11.500 8.500 11.500s8.500-4.500 8.500-11.500M8 7.500c0 5 1.500 9 4 11.500M16 7.500c0 5-1.500 9-4 11.500"/></svg></i><span>煞車</span></button>
+<button id="a-bell"><i><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0116 0zM3 18h18M12 7V4.500M10 4.500h4"/></svg></i><span>按鈴</span></button>
+<button id="a-fly"><i><svg viewBox="0 0 24 24"><path d="M12 15C10.500 9.500 7 7.500 2 7.500c1 3 3 4 5 4.500-1 .5-2 .5-3 .3 1.500 3 4.500 4 8 2.700zM12 15c1.500-5.500 5-7.500 10-7.500-1 3-3 4-5 4.500 1 .5 2 .5 3 .3-1.500 3-4.500 4-8 2.700z"/></svg></i><span>展翅</span></button>
+<button id="a-fish"><i><svg viewBox="0 0 24 24"><path d="M3 12.500c4-5 10-5 14 0-4 5-10 5-14 0zM17 12.500l4-3.500v7zM7 11.500v.1M10 9L13 4.500l1.500 5.300"/></svg></i><span>飛魚</span></button>
+<button id="a-sprint" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M12.500 6l6 6-6 6"/></svg></i><span>衝刺</span></button>
+<output id="speed" aria-hidden="true"></output>
+</div>
+<section id="tour" hidden aria-live="polite"><h2></h2><p></p><div class="pn"><button id="t-prev" aria-label="上一項"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><span id="t-n"></span><button id="t-next" aria-label="下一項"><svg viewBox="0 0 24 24"><path d="M9.500 5l7 7-7 7"/></svg></button><button id="t-end">結束圖解</button></div></section>
+</div>
+<button id="b-show" hidden>顯示介面</button>
+<button id="b-start" hidden>開始騎</button>
+<script src="game.js"></script>
+</body>
+</html>
